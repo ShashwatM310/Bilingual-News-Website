@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load wagtailimages_tags wagtailcore_tags %}
+
+{% block hreflang %}
+<link rel="alternate" hreflang="en" href="/en{{ request.path|slice:'3:' }}">
+<link rel="alternate" hreflang="hi" href="/hi{{ request.path|slice:'3:' }}">
+{% endblock %}
+
+{% block title %}{{ title }} | MyNews{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+  <!-- MAIN ARTICLE -->
+  <article class="lg:col-span-2 bg-white rounded-xl shadow p-6">
+
+    <!-- Category Badge -->
+    {% if page.category %}
+    <span class="bg-red-700 text-white text-xs px-2 py-1 rounded">
+      {{ page.category.get_name }}
+    </span>
+    {% endif %}
+
+    <!-- Breaking Badge -->
+    {% if page.is_breaking %}
+    <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded ml-2">
+      {% if lang == 'hi' %}🔴 ताज़ा खबर{% else %}🔴 Breaking{% endif %}
+    </span>
+    {% endif %}
+
+    <!-- Title -->
+    <h1 class="text-2xl lg:text-3xl font-bold mt-3 mb-2 leading-snug">{{ title }}</h1>
+
+    <!-- Summary -->
+    <p class="text-gray-600 text-base mb-4 italic border-l-4 border-red-700 pl-3">{{ summary }}</p>
+
+    <!-- Meta -->
+    <div class="flex items-center gap-4 text-sm text-gray-400 mb-5 pb-5 border-b">
+      <span>📅 {{ page.first_published_at|date:"d F Y, H:i" }}</span>
+      <span>👁️ {{ page.view_count }} views</span>
+      <!-- Share Buttons -->
+      <a href="https://wa.me/?text={{ title }} {{ request.build_absolute_uri }}"
+         target="_blank"
+         class="bg-green-500 text-white text-xs px-2 py-1 rounded hover:bg-green-600">
+        📱 WhatsApp
+      </a>
+    </div>
+
+    <!-- Hero Image -->
+    {% if page.thumbnail %}
+      {% image page.thumbnail width-800 as hero %}
+      <img src="{{ hero.url }}" alt="{{ title }}" class="w-full rounded-lg mb-6">
+    {% endif %}
+
+    <!-- Article Body -->
+    <div class="prose prose-lg max-w-none {% if lang == 'hi' %}font-hindi{% endif %}">
+      {{ body|richtext }}
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="space-y-6">
+
+    <!-- Ad Slot -->
+    <div class="bg-gray-100 h-64 rounded-lg flex items-center justify-center text-gray-400 text-sm">
+      Advertisement
+    </div>
+
+    <!-- Related Articles -->
+    {% if related %}
+    <div class="bg-white rounded-xl shadow p-4">
+      <h3 class="font-bold text-base border-b-2 border-red-700 pb-2 mb-3">
+        {% if lang == 'hi' %}संबंधित खबरें{% else %}Related News{% endif %}
+      </h3>
+      {% for item in related %}
+      <div class="flex gap-3 mb-3">
+        {% if item.thumbnail %}
+          {% image item.thumbnail fill-70x55 as rel_img %}
+          <img src="{{ rel_img.url }}" class="w-16 h-14 rounded object-cover flex-shrink-0">
+        {% endif %}
+        <a href="{{ item.url }}?lang={{ lang }}"
+           class="text-sm font-medium hover:text-red-700 leading-snug line-clamp-2">
+          {{ item.get_title }}
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </aside>
+</div>
+{% endblock %}

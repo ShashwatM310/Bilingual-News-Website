@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load wagtailimages_tags %}
+
+{% block content %}
+
+<!-- HERO + TOP STORIES GRID -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+
+  <!-- Featured Article (Left, large) -->
+  {% with featured=articles|first %}
+  <div class="lg:col-span-2 rounded-xl overflow-hidden shadow-md bg-white">
+    {% if featured.thumbnail %}
+      {% image featured.thumbnail fill-800x500 as hero_img %}
+      <img src="{{ hero_img.url }}" alt="{{ featured.get_title }}" class="w-full object-cover h-72 lg:h-80">
+    {% endif %}
+    <div class="p-5">
+      {% if featured.category %}
+        <span class="bg-red-700 text-white text-xs px-2 py-1 rounded mb-2 inline-block">
+          {{ featured.category.get_name }}</span>
+      {% endif %}
+      <h1 class="text-2xl font-bold leading-snug mb-2">
+        <a href="{{ featured.url }}?lang={{ lang }}">{{ featured.get_title }}</a>
+      </h1>
+      <p class="text-gray-600 text-sm">{{ featured.get_summary }}</p>
+      <p class="text-gray-400 text-xs mt-2">{{ featured.first_published_at|date:"d M Y, H:i" }}</p>
+    </div>
+  </div>
+  {% endwith %}
+
+  <!-- Top Stories List (Right) -->
+  <div class="bg-white rounded-xl shadow-md p-4">
+    <h2 class="text-lg font-bold border-b-2 border-red-700 pb-2 mb-4">
+      {% if lang == 'hi' %}ताजा खबरें{% else %}Top Stories{% endif %}
+    </h2>
+    {% for article in articles|slice:'1:6' %}
+    <div class="flex gap-3 mb-4 pb-4 border-b border-gray-100 last:border-0">
+      {% if article.thumbnail %}
+        {% image article.thumbnail fill-80x60 as thumb %}
+        <img src="{{ thumb.url }}" class="w-20 h-16 rounded object-cover flex-shrink-0">
+      {% endif %}
+      <div>
+        <a href="{{ article.url }}?lang={{ lang }}"
+           class="text-sm font-semibold hover:text-red-700 leading-snug line-clamp-2">
+          {{ article.get_title }}
+        </a>
+        <p class="text-xs text-gray-400 mt-1">{{ article.first_published_at|timesince }} ago</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- CATEGORY SECTIONS -->
+{% for category in categories %}
+<section class="mb-10">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-bold border-l-4 border-red-700 pl-3">
+      {{ category.icon }} {{ category.get_name }}
+    </h2>
+    <a href="/{{ lang }}/category/{{ category.get_slug }}"
+       class="text-sm text-red-700 hover:underline">
+      {% if lang == 'hi' %}और देखें →{% else %}See More →{% endif %}
+    </a>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for article in category.articles.all|slice:':4' %}
+    <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition">
+      {% if article.thumbnail %}
+        {% image article.thumbnail fill-400x250 as card_img %}
+        <img src="{{ card_img.url }}" class="w-full h-40 object-cover">
+      {% endif %}
+      <div class="p-3">
+        <a href="{{ article.url }}?lang={{ lang }}"
+           class="text-sm font-semibold hover:text-red-700 line-clamp-2 leading-snug">
+          {{ article.get_title }}
+        </a>
+        <p class="text-xs text-gray-400 mt-1">{{ article.first_published_at|date:"d M Y" }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{% endblock %}

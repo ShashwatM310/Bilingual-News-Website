@@ -1,0 +1,36 @@
+<nav class="bg-red-700 text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/" class="text-2xl font-bold tracking-wide">
+      📰 {% if lang == 'hi' %}समाचार{% else %}NewsPortal{% endif %}
+    </a>
+
+    <!-- Search Bar -->
+    <form action="/search/" method="GET" class="hidden md:flex items-center">
+      <input type="text" name="q" placeholder="Search / खोजें..."
+             class="px-3 py-1.5 rounded-l-md text-gray-800 text-sm w-64">
+      <button class="bg-yellow-400 text-gray-900 px-3 py-1.5 rounded-r-md text-sm font-semibold">
+        🔍
+      </button>
+    </form>
+
+    <!-- Language Switcher -->
+    <div class="flex items-center gap-2">
+      {% if lang == 'hi' %}
+        <a href="/en{{ request.path|slice:'3:' }}"
+           class="border border-white px-3 py-1 rounded text-sm hover:bg-white hover:text-red-700 transition">
+          English
+        </a>
+        <span class="bg-yellow-400 text-gray-900 px-3 py-1 rounded text-sm font-bold">हिन्दी</span>
+      {% else %}
+        <span class="bg-yellow-400 text-gray-900 px-3 py-1 rounded text-sm font-bold">English</span>
+        <a href="/hi{{ request.path|slice:'3:' }}"
+           class="border border-white px-3 py-1 rounded text-sm hover:bg-white hover:text-red-700 transition">
+          हिन्दी
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>

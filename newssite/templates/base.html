@@ -1,46 +1,44 @@
-{% load static wagtailcore_tags wagtailuserbar %}
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang|default:'en' }}">
     <head>
         <meta charset="utf-8" />
-        <title>
-            {% block title %}
-            {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
-            {% endblock %}
-            {% block title_suffix %}
-            {% wagtail_site as current_site %}
-            {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
-            {% endblock %}
-        </title>
-        {% if page.search_description %}
-        <meta name="description" content="{{ page.search_description }}" />
-        {% endif %}
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}MyNews{% endblock %}</title>
 
-        {# Force all links in the live preview panel to be opened in a new tab #}
-        {% if request.in_preview_panel %}
-        <base target="_blank">
-        {% endif %}
+        <!-- Google Fonts: Hindi + English -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
-        {# Global stylesheets #}
-        <link rel="stylesheet" type="text/css" href="{% static 'css/newssite.css' %}">
+        <!-- Tailwind CSS -->
+        <link rel="stylesheet" href="{% load static %}{% static 'css/style.css' %}">
 
-        {% block extra_css %}
-        {# Override this in templates to add extra stylesheets #}
-        {% endblock %}
+        <!-- hreflang for bilingual SEO -->
+        {% block hreflang %}{% endblock %}
+
+        <style>
+            :lang(hi) { font-family: 'Noto Sans Devanagari', sans-serif; }
+            :lang(en) { font-family: 'Inter', sans-serif; }
+        </style>
     </head>
 
-    <body class="{% block body_class %}{% endblock %}">
-        {% wagtailuserbar %}
+    <body class="bg-gray-50 text-gray-900">
 
-        {% block content %}{% endblock %}
+        <!-- TOP NAVBAR -->
+        {% include 'partials/navbar.html' %}
 
-        {# Global javascript #}
-        <script type="text/javascript" src="{% static 'js/newssite.js' %}"></script>
+        <!-- BREAKING NEWS TICKER -->
+        {% include 'partials/breaking_ticker.html' %}
 
-        {% block extra_js %}
-        {# Override this in templates to add extra javascript #}
-        {% endblock %}
+        <!-- CATEGORY NAV -->
+        {% include 'partials/category_nav.html' %}
+
+        <!-- MAIN CONTENT -->
+        <main class="max-w-7xl mx-auto px-4 py-6">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- FOOTER -->
+        {% include 'partials/footer.html' %}
+
     </body>
 </html>
