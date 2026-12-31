@@ -2,6 +2,7 @@ from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.template.response import TemplateResponse
 
 from wagtail.models import Page
+from news.models import Category
 
 # To enable logging of search queries for use with the "Promoted search results" module
 # <https://docs.wagtail.org/en/stable/reference/contrib/searchpromotions.html>
@@ -42,5 +43,7 @@ def search(request):
         {
             "search_query": search_query,
             "search_results": search_results,
+            "lang": request.LANGUAGE_CODE,
+            "categories": Category.objects.all(),
         },
     )

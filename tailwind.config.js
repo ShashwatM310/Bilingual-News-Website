@@ -1,6 +1,6 @@
 module.exports = {
   content: [
-    "./templates/**/*.html",
+    "./newssite/templates/**/*.html",
     "./news/templates/**/*.html",
     "./home/templates/**/*.html",
     "./search/templates/**/*.html",
@@ -13,5 +13,5 @@ module.exports = {
       }
     },
   },
-  plugins: [],
+  plugins: [require('@tailwindcss/typography')],
 }

@@ -1,3 +1,4 @@
+from news import views as news_views
 from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
@@ -15,11 +16,11 @@ urlpatterns = [
 
     # Django admin (optional fallback)
     path('django-admin/', admin.site.urls),
-    path("search/", search_views.search, name="search"),
 ]
 
 urlpatterns += i18n_patterns(
     path('search/', search_views.search, name='search'),
+    path('category/<slug:slug>/', news_views.category_detail, name='category_detail'),
     path('', include(wagtail_urls)),          # Wagtail handles all pages
     prefix_default_language=True,             # /en/ is explicit, not /
 )

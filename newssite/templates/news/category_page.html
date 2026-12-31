@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load wagtailimages_tags news_tags %}
+
+{% block title %}{{ category|name_in:lang }} | MyNews{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold border-l-4 border-red-700 pl-3 mb-6">
+  {{ category.icon }} {{ category|name_in:lang }}
+</h1>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  {% for article in articles %}
+  <div class="bg-white rounded-lg shadow overflow-hidden hover:shadow-md transition">
+    {% if article.thumbnail %}
+      {% image article.thumbnail fill-400x250 as card_img %}
+      <img src="{{ card_img.url }}" class="w-full h-40 object-cover">
+    {% endif %}
+    <div class="p-3">
+      <a href="{{ article.url }}" class="text-sm font-semibold hover:text-red-700 line-clamp-2">
+        {{ article|title_in:lang }}
+      </a>
+      <p class="text-xs text-gray-400 mt-1">{{ article.first_published_at|date:"d M Y" }}</p>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-gray-500 col-span-full">
+    {% if lang == 'hi' %}इस श्रेणी में अभी कोई खबर नहीं है।{% else %}No articles in this category yet.{% endif %}
+  </p>
+  {% endfor %}
+</div>
+{% endblock %}

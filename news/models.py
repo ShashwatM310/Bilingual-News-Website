@@ -24,6 +24,9 @@ class Category(models.Model):
     def get_slug(self, lang="en"):
         return self.slug_hi if lang == "hi" else self.slug_en
 
+    def live_articles(self):
+        return self.articles.live().order_by("-first_published_at")[:4]
+
     class Meta:
         verbose_name_plural = "Categories"
 
@@ -143,6 +146,8 @@ class ArticlePage(Page):
         context["title"] = self.get_title(lang)
         context["summary"] = self.get_summary(lang)
         context["body"] = self.get_body(lang)
+        context["meta_title"] = (self.meta_title_hi if lang == "hi" else self.meta_title_en) or context["title"]
+        context["meta_desc"] = (self.meta_desc_hi if lang == "hi" else self.meta_desc_en) or context["summary"]
 
         # Related articles in same category
         context["related"] = ArticlePage.objects.live().filter(category=self.category).exclude(pk=self.pk)[:4]

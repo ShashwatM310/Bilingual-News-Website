@@ -1,0 +1,9 @@
+<footer class="bg-gray-900 text-gray-300 text-sm mt-12 py-6">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+    <p>© 2026 {% if lang == 'hi' %}समाचार पोर्टल{% else %}NewsPortal{% endif %}</p>
+    <div class="flex gap-4">
+      <a href="/{{ lang|default:'en' }}/about/" class="hover:text-white">{% if lang == 'hi' %}हमारे बारे में{% else %}About{% endif %}</a>
+      <a href="/{{ lang|default:'en' }}/contact/" class="hover:text-white">{% if lang == 'hi' %}संपर्क{% else %}Contact{% endif %}</a>
+    </div>
+  </div>
+</footer>

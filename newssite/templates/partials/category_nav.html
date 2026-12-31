@@ -1,0 +1,10 @@
+{% load news_tags %}
+<div class="bg-white border-b shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-5 overflow-x-auto text-sm font-medium">
+    {% for category in categories %}
+      <a href="/{{ lang|default:'en' }}/category/{{ category|slug_in:lang }}" class="hover:text-red-700 whitespace-nowrap">
+        {{ category.icon }} {{ category|name_in:lang }}
+      </a>
+    {% endfor %}
+  </div>
+</div>

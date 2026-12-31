@@ -1,24 +1,25 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="{{ lang|default:'en' }}">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{% block title %}MyNews{% endblock %}</title>
+        {% block meta_description %}{% endblock %}
 
         <!-- Google Fonts: Hindi + English -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
         <!-- Tailwind CSS -->
-        <link rel="stylesheet" href="{% load static %}{% static 'css/style.css' %}">
-
-        <!-- hreflang for bilingual SEO -->
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
         {% block hreflang %}{% endblock %}
 
         <style>
             :lang(hi) { font-family: 'Noto Sans Devanagari', sans-serif; }
             :lang(en) { font-family: 'Inter', sans-serif; }
         </style>
+        {% block extra_css %}{% endblock %}
     </head>
 
     <body class="bg-gray-50 text-gray-900">
